@@ -34,24 +34,40 @@ const SeccionInicio = ({ onNavigate }) => (
 const SeccionAcercaDe = () => (
   <div className={styles.container}>
     <div className={styles.acercaContent}>
-      <h2 className={styles.acercaTitle}>Acerca del Proyecto</h2>
+      <h2 className={styles.acercaTitle}>Acerca de Nuestro Proyecto</h2>
+      
       <p className={styles.acercaText}>
-        Este catálogo ha sido desarrollado como parte del curso de Pensamiento Matemático y Computacional, con el objetivo de facilitar el acceso a recursos tecnológicos que apoyen la enseñanza de la matemática.
+        Este catálogo es una iniciativa académica desarrollada en el curso de <strong>Electivo IV</strong>. Nuestro objetivo es crear una guía centralizada y fácil de usar para que docentes y estudiantes puedan descubrir y aprovechar las mejores herramientas tecnológicas que potencian la enseñanza y el aprendizaje de la matemática.
       </p>
-      <div className={styles.techBox}>
-        <h3 className={styles.techTitle}>Tecnologías Utilizadas:</h3>
-        <ul className={styles.techList}>
-          <li>React + Vite</li>
-          <li>CSS Modules (Puro CSS organizado)</li>
-          <li>Lucide React (Iconos)</li>
-          <li>Lazy Loading & Skeleton Loaders</li>
-        </ul>
+
+      <div className={styles.infoGrid}>
+        <div className={styles.infoCard}>
+          <h3 className={styles.infoTitle}>Equipo Desarrollador</h3>
+          <ul className={styles.memberList}>
+            <li>Cachay Mori, Maricielo Antonela</li>
+            <li>García Chilón Anderson Dietrich</li>
+            <li>Huaman Marcelo Wilson Oswaldo</li>
+            <li>Idrogo Mayta Billy Brayan</li>
+          </ul>
+        </div>
+        
+        <div className={styles.infoCard}>
+          <h3 className={styles.infoTitle}>Contexto Académico</h3>
+          <p><strong>Curso:</strong> Electivo IV</p>
+          <p><strong>Docente:</strong> Victor Hugo Gutiérrez Sánchez</p>
+          <p><strong>Instituto:</strong> IESP HVEG</p>
+          <p><strong>Año:</strong> 2025</p>
+        </div>
       </div>
-      <div className={styles.infoBox}>
-        <p><strong>Curso:</strong> Pensamiento Matemático y Computacional</p>
-        <p><strong>Docente:</strong> Victor Gutiérrez</p>
-        <p><strong>Instituto:</strong> IESP HVEG</p>
-        <p><strong>Año:</strong> 2025</p>
+
+      <div className={styles.techBox}>
+        <h3 className={styles.techTitle}>Tecnologías Utilizadas</h3>
+        <ul className={styles.techList}>
+          <li><strong>React + Vite:</strong> Para una interfaz moderna y desarrollo ágil.</li>
+          <li><strong>CSS Modules:</strong> Estilos organizados y sin conflictos (¡puro CSS!).</li>
+          <li><strong>Lucide React:</strong> Iconografía limpia y consistente.</li>
+          <li><strong>Optimización:</strong> Técnicas de Lazy Loading y Skeleton Loaders.</li>
+        </ul>
       </div>
     </div>
   </div>
@@ -90,18 +106,18 @@ export default function CatalogoPage() {
       );
     }
     if (tipoFilter !== 'Todos') {
-      filtered = filtered.filter(r => r.tipo === tipoFilter);
+      filtered = filtered.filter(r => r.tipo.includes(tipoFilter));
     }
     if (nivelFilter !== 'Todos') {
-      filtered = filtered.filter(r => r.nivel === nivelFilter);
+      filtered = filtered.filter(r => r.nivel.includes(nivelFilter));
     }
 
     setFilteredRecursos(filtered);
   }, [searchTerm, tipoFilter, nivelFilter, recursos]);
 
   // --- LÓGICA AUXILIAR ---
-  const tipos = ['Todos', ...new Set(recursosData.map(r => r.tipo))];
-  const niveles = ['Todos', ...new Set(recursosData.map(r => r.nivel))];
+  const tipos = ['Todos', ...new Set(recursosData.flatMap(r => r.tipo))];
+  const niveles = ['Todos', ...new Set(recursosData.flatMap(r => r.nivel))];
 
   // --- RENDERIZADO ---
   return (

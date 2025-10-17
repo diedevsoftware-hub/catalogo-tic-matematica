@@ -19,8 +19,8 @@ const ResourceCard = ({ recurso, onClick }) => {
       <div className={styles.content}>
         <h3 className={styles.title}>{recurso.nombre}</h3>
         <div className={styles.tags}>
-          <span className={`${styles.tag} ${styles.tagBlue}`}>{recurso.tipo}</span>
-          <span className={`${styles.tag} ${styles.tagGreen}`}>{recurso.nivel}</span>
+          <span className={`${styles.tag} ${styles.tagBlue}`}>{recurso.tipo.join(' / ')}</span>
+          <span className={`${styles.tag} ${styles.tagGreen}`}>{recurso.nivel.join(' / ')}</span>
         </div>
         <p className={styles.description}>{recurso.descripcion}</p>
         <button onClick={onClick} className={styles.button}>

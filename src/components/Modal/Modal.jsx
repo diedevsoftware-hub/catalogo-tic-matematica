@@ -19,8 +19,8 @@ const Modal = ({ recurso, onClose }) => {
         <div className={styles.details}>
           <h2 className={styles.title}>{recurso.nombre}</h2>
           <div className={styles.tags}>
-            <span className={`${styles.tag} ${styles.tagBlue}`}>{recurso.tipo}</span>
-            <span className={`${styles.tag} ${styles.tagGreen}`}>{recurso.nivel}</span>
+            <span className={`${styles.tag} ${styles.tagBlue}`}>{recurso.tipo.join(' / ')}</span>
+            <span className={`${styles.tag} ${styles.tagGreen}`}>{recurso.nivel.join(' / ')}</span>
             <span className={`${styles.tag} ${styles.tagPurple}`}>{recurso.licencia}</span>
           </div>
           <p className={styles.description}>{recurso.descripcionDetallada}</p>

@@ -5,7 +5,7 @@ const Footer = () => {
   return (
     <footer className={styles.footer}>
       <div className={styles.container}>
-        <p><strong>Pensamiento Matemático y Computacional</strong></p>
+        <p><strong>Electivo IV</strong></p>
         <p>Docente: Victor Gutiérrez</p>
         <p>Instituto: IESP HVEG</p>
         <p className={styles.copyright}>© 2025 - Todos los derechos reservados</p>
